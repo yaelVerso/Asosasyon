@@ -9,6 +9,23 @@ public class CameraController : MonoBehaviour
 
     private float lookAhead;
 
+    private void Start()
+    {
+        // If the player slot is empty, search the scene for the object with the "Player" tag
+        if (player == null)
+        {
+            GameObject foundPlayer = GameObject.FindGameObjectWithTag("Player");
+
+            if (foundPlayer != null)
+            {
+                player = foundPlayer.transform;
+            }
+            else
+            {
+                Debug.LogError("Camera couldn't find a GameObject with the tag 'Player'!");
+            }
+        }
+    }
     private void Update()
     {
         // Horizontal following with look ahead
@@ -20,4 +37,6 @@ public class CameraController : MonoBehaviour
         // Apply both horizontal and vertical positions
         transform.position = new Vector3(player.position.x + lookAhead, targetY, transform.position.z);
     }
+
+   
 }
