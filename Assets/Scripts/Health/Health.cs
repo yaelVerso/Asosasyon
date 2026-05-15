@@ -9,87 +9,93 @@ public class Health : MonoBehaviour
     private Rigidbody2D rb;
     [SerializeField] private Behaviour[] components;
 
-
     private void Awake()
     {
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
 
-        // If SavedHealth is -1, it's the start of the game, so use startingHealth
         if (GameData.SavedHealth < 0)
         {
             currentHealth = startingHealth;
-            GameData.SavedHealth = currentHealth; // Initialize the vault
+            GameData.SavedHealth = currentHealth;
         }
         else
         {
-            // Otherwise, take the health we had in the previous scene!
             currentHealth = GameData.SavedHealth;
         }
     }
+
     public void TakeDamage(float _damage)
     {
         currentHealth = Mathf.Clamp(currentHealth - _damage, 0, startingHealth);
-        GameData.SavedHealth = currentHealth; // Save to vault immediately
+        GameData.SavedHealth = currentHealth;
+
         if (currentHealth > 0)
         {
-            anim.SetTrigger("hurt"); 
+            anim.SetTrigger("hurt");
         }
         else
         {
-            if(!dead)
+            if (!dead)
             {
+                // Play death animation
                 anim.SetBool("grounded", true);
                 anim.SetBool("run", false);
                 anim.ResetTrigger("hurt");
                 anim.SetTrigger("die");
+
+                // Disable player movement
                 if (GetComponent<PlayerMovement>() != null)
-                {
                     GetComponent<PlayerMovement>().enabled = false;
-                }
+
+                // Stop physics
                 if (rb != null)
                 {
-                    // Zero out all active sliding forces instantly
                     rb.linearVelocity = Vector2.zero;
-
-                    // Change to Static so gravity and momentum stop affecting them entirely
                     rb.bodyType = RigidbodyType2D.Static;
                 }
-                dead = true;
-                Invoke("CallRespawn", 2f);
-            }
 
+                dead = true;
+
+                // Show GameOver screen after death animation (NOT auto-respawn!)
+                Invoke("ShowGameOver", 0.4f); // Adjust to your animation length
+            }
         }
     }
+
+    private void ShowGameOver()
+    {
+        UIManager uiManager = FindAnyObjectByType<UIManager>();
+        if (uiManager != null)
+            uiManager.GameOver();
+    }
+
     public void AddHealth(float _heart)
     {
         currentHealth = Mathf.Clamp(currentHealth + _heart, 0, startingHealth);
-        GameData.SavedHealth = currentHealth; // Save to vault immediately
+        GameData.SavedHealth = currentHealth;
     }
 
     public void Respawn()
     {
+        // Re-enable physics
         if (rb != null)
-        {
             rb.bodyType = RigidbodyType2D.Dynamic;
-        }
+
         dead = false;
         AddHealth(startingHealth);
+
+        // Reset animations
         anim.ResetTrigger("die");
         anim.Play("Idle");
 
-        //baisclaly activate all attached component classes agian
+        // Re-enable all components
         foreach (Behaviour component in components)
         {
             if (component != null)
                 component.enabled = true;
         }
+    }
 
-       
-    }
-    private void CallRespawn()
-    {
-        GetComponent<PlayerRespawn>().Respawn();
-    }
 
 }

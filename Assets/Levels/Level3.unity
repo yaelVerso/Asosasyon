@@ -656,11 +656,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5539965089768214281, guid: 66bb00f15e859c943a3e97543afbe048, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.69031
+      value: 3.654
       objectReference: {fileID: 0}
     - target: {fileID: 5539965089768214281, guid: 66bb00f15e859c943a3e97543afbe048, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.9902501
+      value: 1.894
       objectReference: {fileID: 0}
     - target: {fileID: 5539965089768214281, guid: 66bb00f15e859c943a3e97543afbe048, type: 3}
       propertyPath: m_LocalPosition.z
@@ -694,6 +694,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7048692224789662279, guid: 66bb00f15e859c943a3e97543afbe048, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2737900497419378108, guid: 80a429992bd249b45a3dfe0a4e4902af, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1245,6 +1249,14 @@ PrefabInstance:
       propertyPath: playerHealth
       value: 
       objectReference: {fileID: 1963534244}
+    - target: {fileID: 1759675725342303660, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2838145540874691944, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1858611654}
     - target: {fileID: 3721499854703069170, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11.77273
@@ -1285,14 +1297,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4094690093598427814, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1858611656}
+    - target: {fileID: 4094690093598427814, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Respawn
+      objectReference: {fileID: 0}
     - target: {fileID: 5470413349560752236, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
       propertyPath: m_Name
       value: Core
       objectReference: {fileID: 0}
+    - target: {fileID: 8248930103278324146, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1858611654}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5305036478338454964, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1858611656}
   m_SourcePrefab: {fileID: 100100000, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
 --- !u!114 &1858611653 stripped
 MonoBehaviour:
@@ -1305,6 +1332,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8f905d844e2cbf4dac463083d143212, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!1 &1858611654 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5305036478338454964, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
+  m_PrefabInstance: {fileID: 1858611652}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1858611655 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1759675725342303660, guid: 4e1aa7978fc81c647b8862d53e272c0f, type: 3}
+  m_PrefabInstance: {fileID: 1858611652}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1858611656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1858611654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04b2a06c082c97a40b75a0891423876f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  gameOverScreen: {fileID: 1858611655}
+  gameOverSound: {fileID: 0}
 --- !u!1001 &1933571478
 PrefabInstance:
   m_ObjectHideFlags: 0

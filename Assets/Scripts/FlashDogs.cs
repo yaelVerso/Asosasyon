@@ -22,7 +22,8 @@ public class FlashDogs : MonoBehaviour
 
         // Find DoggoManager if not assigned
         if (doggoManager == null)
-            doggoManager = FindObjectOfType<DoggoManager>();
+            doggoManager = FindAnyObjectByType<DoggoManager>();
+
     }
 
     void Update()
